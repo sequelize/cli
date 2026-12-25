@@ -15,7 +15,7 @@ jobs:
       SEQ_PORT: 54320
     steps:
       - uses: actions/checkout@v5
-      - uses: actions/setup-node@v6
+      - uses: actions/setup-node@v7
         with:
           node-version: ${{ matrix.node-version }}
       - run: if [ "${{ matrix.node-version }}" = "10" ]; then npm install -g npm@7; fi
@@ -37,7 +37,7 @@ jobs:
       SEQ_PORT: 33060
     steps:
       - uses: actions/checkout@v5
-      - uses: actions/setup-node@v6
+      - uses: actions/setup-node@v7
         with:
           node-version: ${{ matrix.node-version }}
       - run: if [ "${{ matrix.node-version }}" = "10" ]; then npm install -g npm@7; fi
@@ -58,7 +58,7 @@ jobs:
       DIALECT: sqlite
     steps:
       - uses: actions/checkout@v5
-      - uses: actions/setup-node@v6
+      - uses: actions/setup-node@v7
         with:
           node-version: ${{ matrix.node-version }}
       - run: if [ "${{ matrix.node-version }}" = "10" ]; then npm install -g npm@7; fi
