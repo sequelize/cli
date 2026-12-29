@@ -214,7 +214,11 @@ const _ = require('lodash');
       });
     });
 
-    describe('custom meta schema', () => {
+    // This option is Postgres-only. On MariaDB it needs an existing database.
+    const describeSchema =
+      Support.getTestDialect() === 'mariadb' ? describe.skip : describe;
+
+    describeSchema('custom meta schema', () => {
       it('correctly uses the defined schema', function (done) {
         prepare(
           () => {

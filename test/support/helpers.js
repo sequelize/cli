@@ -198,7 +198,7 @@ module.exports = {
       .getQueryInterface()
       .showAllTables()
       .then(function (tables) {
-        return callback(tables.sort());
+        return callback(tables.map((table) => table.tableName || table).sort());
       });
   },
 
