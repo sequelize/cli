@@ -46,6 +46,28 @@ jobs:
       - run: docker compose up -d ${DIALECT}
       - run: docker run --link ${DIALECT}:db --net cli_default jwilder/dockerize -wait tcp://${DIALECT}:${SEQ_PORT::-1} -timeout 2m
       - run: npm test
+  test-mariadb:
+    strategy:
+      fail-fast: false
+      matrix:
+        node-version: [10, 24]
+        sequelize-version: [5, latest]
+    name: MariaDB (Node ${{ matrix.node-version }}, Sequelize ${{ matrix.sequelize-version }})
+    runs-on: ubuntu-latest
+    env:
+      DIALECT: mariadb
+      SEQ_PORT: 33061
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v6
+        with:
+          node-version: ${{ matrix.node-version }}
+      - run: if [ "${{ matrix.node-version }}" = "10" ]; then npm install -g npm@7; fi
+      - run: npm ci
+      - run: npm install sequelize@${{ matrix.sequelize-version }}
+      - run: docker compose up -d ${DIALECT}
+      - run: docker run --link ${DIALECT}:db --net cli_default jwilder/dockerize -wait tcp://${DIALECT}:${SEQ_PORT::-1} -timeout 2m
+      - run: npm test
   test-sqlite:
     strategy:
       fail-fast: false
