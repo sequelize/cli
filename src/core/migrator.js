@@ -89,7 +89,7 @@ export function ensureCurrentMetaSchema(migrator) {
 
 function ensureMetaTable(queryInterface, tableName) {
   return queryInterface.showAllTables().then((tableNames) => {
-    if (tableNames.indexOf(tableName) === -1) {
+    if (!tableNames.some((table) => (table.tableName || table) === tableName)) {
       throw new Error('No MetaTable table found.');
     }
     return queryInterface.describeTable(tableName);
